@@ -1,0 +1,34 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { DocumentsModule } from './documents/documents.module';
+import { CollaborationModule } from './collaboration/collaboration.module';
+import { WebSocketModule } from './websocket/websocket.module';
+import { AppController } from './app.controller';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000, // 1 minute
+        limit: 100, // 100 requests per minute
+      },
+    ]),
+    PrismaModule,
+    AuthModule,
+    UsersModule,
+    DocumentsModule,
+    CollaborationModule,
+    WebSocketModule,
+  ],
+  controllers: [AppController],
+  providers: [],
+})
+export class AppModule {}
